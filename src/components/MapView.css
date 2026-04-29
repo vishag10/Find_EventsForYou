@@ -1,0 +1,272 @@
+.map-view {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  padding-top: 68px; /* For navbar */
+}
+
+.map-view__map {
+  height: 100%;
+  width: 100%;
+}
+
+/* Filter overlay */
+.map-view__filters {
+  position: absolute;
+  top: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(15, 15, 22, 0.7);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-full);
+  padding: 8px 20px;
+  max-width: 90vw;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.map-view__filters-inner {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-right: 8px;
+}
+
+.map-view__filters-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.map-view__event-count {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  padding-left: 16px;
+  border-left: 1px solid var(--border-subtle);
+}
+
+/* Locate button */
+.map-view__locate-btn {
+  position: absolute;
+  bottom: 40px;
+  right: 20px;
+  z-index: 1000;
+  width: 48px;
+  height: 48px;
+  background: rgba(20, 20, 28, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.map-view__locate-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--cat-music);
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Pulse Marker */
+.pulse-marker-wrapper {
+  background: transparent !important;
+  border: none !important;
+}
+
+.pulse-marker {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pulse-marker-core {
+  width: 14px;
+  height: 14px;
+  background: var(--marker-color);
+  border-radius: 50%;
+  border: 2px solid #fff;
+  z-index: 2;
+  box-shadow: 0 0 10px var(--marker-color);
+}
+
+.pulse-marker-ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid var(--marker-color);
+  z-index: 1;
+  animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+.pulse-marker-shadow {
+  position: absolute;
+  width: 20px;
+  height: 8px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 50%;
+  bottom: -4px;
+  z-index: 0;
+  filter: blur(2px);
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.4); opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* Leaflet Popup Styling Overrides */
+.map-view__popup .leaflet-popup-content-wrapper {
+  background: rgba(18, 18, 26, 0.85) !important;
+  backdrop-filter: blur(24px) !important;
+  -webkit-backdrop-filter: blur(24px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: var(--radius-xl) !important;
+  padding: 0 !important;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+}
+
+.map-view__popup .leaflet-popup-tip-container {
+  display: none !important; /* Hide default tip for cleaner look */
+}
+
+.map-view__popup .leaflet-popup-content {
+  margin: 0 !important;
+  width: 280px !important;
+}
+
+.map-view__popup .leaflet-popup-close-button {
+  top: 12px !important;
+  right: 12px !important;
+  color: #fff !important;
+  background: rgba(0, 0, 0, 0.4) !important;
+  border-radius: 50% !important;
+  width: 24px !important;
+  height: 24px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 16px !important;
+  font-weight: 300 !important;
+  line-height: 1 !important;
+  transition: all 0.2s !important;
+  backdrop-filter: blur(4px) !important;
+  z-index: 10;
+}
+
+.map-view__popup .leaflet-popup-close-button:hover {
+  background: rgba(0, 0, 0, 0.7) !important;
+  transform: scale(1.1);
+}
+
+/* Custom Popup Content */
+.map-view__popup-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.map-view__popup-img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.map-view__popup-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.map-view__popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2px;
+}
+
+.map-view__popup-price {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.map-view__popup-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.map-view__popup-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.map-view__popup-meta span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.map-view__popup-footer {
+  margin-top: 8px;
+}
+
+.map-view__popup-btn {
+  width: 100%;
+  justify-content: center;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  border-radius: var(--radius-md);
+}
+
+@media (max-width: 768px) {
+  .map-view__filters {
+    top: 80px;
+    left: 12px;
+    right: 12px;
+    transform: none;
+    max-width: none;
+    border-radius: var(--radius-xl);
+  }
+
+  .map-view__event-count {
+    display: none;
+  }
+  
+  .map-view__locate-btn {
+    bottom: 24px;
+    right: 16px;
+  }
+}
